@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Esther ❤️</title>
+<style>
+body {
+   margin: 0;
+   height: 100vh;
+   overflow: hidden;
+   font-family: Arial, sans-serif;
+   background: linear-gradient(135deg, #ff758c, #ff7eb3);
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   text-align: center;
+   color: white;
+}
+h1 {
+   position: absolute;
+   top: 20%;
+   width: 100%;
+   font-size: 3em;
+}
+.btn {
+   padding: 15px 35px;
+   font-size: 1.2em;
+   border: none;
+   border-radius: 12px;
+   cursor: pointer;
+   position: absolute;
+   transition: transform 0.2s ease, left 0.2s ease, top 0.2s ease;
+}
+#yesBtn {
+   background-color: #ff4d6d;
+   left: 40%;
+   top: 60%;
+}
+#noBtn {
+   background-color: #333;
+   left: 55%;
+   top: 60%;
+}
+#counter {
+   position: absolute;
+   top: 10px;
+   right: 20px;
+   font-size: 1.2em;
+}
+#roast {
+   position: absolute;
+   bottom: 20px;
+   width: 100%;
+   font-size: 1.4em;
+   opacity: 0.9;
+}
+#success {
+   display: none;
+   position: absolute;
+   top: 40%;
+   font-size: 2.5em;
+}
+.heart {
+   position: absolute;
+   font-size: 20px;
+   animation: float 6s linear infinite;
+}
+@keyframes float {
+   0% { transform: translateY(100vh); opacity: 0;}
+   50% { opacity: 1;}
+   100% { transform: translateY(-10vh); opacity: 0;}
+}
+</style>
+</head>
+<body>
+<h1>Esther Valk, will you be my Valentine? 💘</h1>
+<div id="counter">Failed Attempts: 0</div>
+<div id="roast"></div>
+<button id="yesBtn" class="btn">Yes 💖</button>
+<button id="noBtn" class="btn">No 😢</button>
+<div id="success">🎉 Esther chose correctly! 🎉<br>I’m the happiest person alive ❤️</div>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const counter = document.getElementById("counter");
+const roast = document.getElementById("roast");
+const success = document.getElementById("success");
+let attempts = 0;
+let yesScale = 1;
+const roasts = [
+   "Nice try Esther 😌",
+   "Skill issue detected 😂",
+   "Aim better!",
+   "You thought you could click No?",
+   "This is getting embarrassing 😭",
+   "Just click Yes already 💖",
+   "The universe disagrees with you",
+   "Plot twist: You can’t win"
+];
+noBtn.addEventListener("mouseover", () => {
+   // Move No
+   const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+   const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+   noBtn.style.left = x + "px";
+   noBtn.style.top = y + "px";
+   // Grow Yes
+   yesScale += 0.15;
+   yesBtn.style.transform = `scale(${yesScale})`;
+   // Count attempts
+   attempts++;
+   counter.innerText = "Failed Attempts: " + attempts;
+   roast.innerText = roasts[attempts % roasts.length];
+});
+// Yes click celebration
+yesBtn.addEventListener("click", () => {
+   success.style.display = "block";
+   confetti({ particleCount: 200, spread: 100 });
+});
+// Floating hearts
+function createHeart() {
+   const heart = document.createElement("div");
+   heart.classList.add("heart");
+   heart.innerText = "💖";
+   heart.style.left = Math.random() * 100 + "vw";
+   document.body.appendChild(heart);
+   setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+</script>
+</body>
+</html>
